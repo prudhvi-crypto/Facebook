@@ -189,3 +189,34 @@ document.addEventListener('click', (event) => {
       event.target.classList.contains('text-blue-600') ? '👍 Liked' : '👍 Like'
   }
 })
+
+document.addEventListener('click', (event) => {
+  const likeBtn = event.target.closest('.likeBtn');
+
+  if (!likeBtn) return;
+
+  const isLiked = likeBtn.dataset.liked === 'true';
+
+  const countElement = likeBtn
+    .closest('article')
+    .querySelector('.likeCount');
+
+  let count = Number(countElement.dataset.count);
+
+  if (isLiked) {
+    count--;
+    likeBtn.dataset.liked = 'false';
+    likeBtn.innerHTML = '👍 Like';
+    likeBtn.classList.remove('text-blue-600');
+    likeBtn.classList.add('text-gray-600');
+  } else {
+    count++;
+    likeBtn.dataset.liked = 'true';
+    likeBtn.innerHTML = '👍 Liked';
+    likeBtn.classList.remove('text-gray-600');
+    likeBtn.classList.add('text-blue-600');
+  }
+
+  countElement.dataset.count = count;
+  countElement.textContent = `👍 ${count} Likes`;
+});
